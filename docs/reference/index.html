@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | docsterra</title>
+  <meta name="description" content="Parses Terraform (.tf) files and generates infrastructure design documentation in Markdown format.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">docsterra</a>
+    <a href="https://github.com/ydah/docsterra">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#quick-start">Quick Start</a>
+<a href="#cli-reference">CLI Reference</a>
+<a href="#library-usage">Library Usage</a>
+<a href="#configuration-docsterrayml">Configuration (.docsterra.yml)</a>
+<a href="#output-example-sections">Output Example (Sections)</a>
+<a href="#limitations">Limitations</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/docsterra#readme">docsterra README on main</a>. Check the <a href="https://rubygems.org/gems/docsterra">published version</a> for release availability.</p>
+<h2 id="quick-start">Quick Start</h2>
+<p>Single Terraform root:</p>
+<pre><code class="language-bash">docsterra generate ./terraform
+</code></pre>
+<p>Multiple products (cross-product dependency analysis enabled):</p>
+<pre><code class="language-bash">docsterra generate ./product-a/terraform ./product-b/terraform ./shared/terraform -o ./docs/infrastructure.md
+</code></pre>
+<p>Dry-run summary:</p>
+<pre><code class="language-bash">docsterra check ./terraform
+</code></pre>
+<h2 id="cli-reference">CLI Reference</h2>
+<h3>Commands</h3>
+<pre><code class="language-bash">docsterra generate [PATHS...]
+docsterra check [PATHS...]
+docsterra version
+</code></pre>
+<h3>Options</h3>
+<ul>
+<li><code>-o</code>, <code>--output</code>: output markdown path (default: <code>./infrastructure.md</code>)</li>
+<li><code>-c</code>, <code>--config</code>: config file path (default: <code>.docsterra.yml</code>)</li>
+<li><code>-s</code>, <code>--sections</code>: comma-separated sections (<code>all</code>, <code>resources</code>, <code>network</code>, <code>security</code>, <code>cost</code>)</li>
+<li><code>-f</code>, <code>--format</code>: output format (currently only <code>markdown</code>)</li>
+<li><code>-v</code>, <code>--verbose</code>: verbose output</li>
+<li><code>--ignore</code>: ignore glob patterns (repeatable via Thor array syntax)</li>
+</ul>
+<h2 id="library-usage">Library Usage</h2>
+<pre><code class="language-ruby">require &quot;docsterra&quot;
+
+doc = Docsterra.generate(&quot;./terraform&quot;)
+doc.save(&quot;./docs/infrastructure.md&quot;)
+puts doc.to_markdown
+
+summary = Docsterra.check(&quot;./terraform&quot;)
+puts summary[:resource_count]
+</code></pre>
+<h2 id="configuration-docsterrayml">Configuration (.docsterra.yml)</h2>
+<pre><code class="language-yaml">products:
+  - name: &quot;Web Application&quot;
+    path: &quot;./product-web/terraform&quot;
+  - name: &quot;Shared Infrastructure&quot;
+    path: &quot;./shared/terraform&quot;
+    shared: true
+
+output:
+  path: &quot;./docs/infrastructure.md&quot;
+  sections:
+    - resources
+    - network
+    - security
+    - cost
+
+resource_attributes:
+  google_compute_instance:
+    - machine_type
+    - zone
+    - labels.env
+
+ignore:
+  - &quot;**/examples/**&quot;
+</code></pre>
+<h2 id="output-example-sections">Output Example (Sections)</h2>
+<ul>
+<li><code>## Overview</code></li>
+<li><code>## Cross-Product Dependencies</code> (Mermaid)</li>
+<li><code>## {Product}</code></li>
+<li><code>### Resources</code></li>
+<li><code>### Network Configuration</code> (Mermaid)</li>
+<li><code>### Security Settings</code></li>
+<li><code>### Cost Estimation</code></li>
+<li><code>## Appendix</code></li>
+</ul>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>HCL parsing is best-effort. Unsupported expressions are preserved as <code>RawExpr</code> and rendered as text.</li>
+<li>Remote modules are not parsed (metadata only).</li>
+<li>Local modules are parsed recursively, but complex module evaluation/output resolution is not performed.</li>
+<li>No real-time GCP pricing lookup; cost output is resource spec metadata only.</li>
+<li>Terraform state / <code>terraform plan</code> JSON is not consumed.</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/docsterra">RubyGems</a>
+  <a href="https://github.com/ydah/docsterra#readme">README</a>
+  <a href="https://github.com/ydah/docsterra/issues">Issues</a>
+</footer>
+</body>
+</html>

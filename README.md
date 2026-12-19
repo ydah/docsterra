@@ -1,27 +1,17 @@
-<div align="center">
-
-# Docsterra
+<h1 align="center">
+  <a href="https://ydah.github.io/docsterra/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  docsterra
+</h1>
 
 <p align="center">
   <a href="https://rubygems.org/gems/docsterra"><img src="https://img.shields.io/gem/v/docsterra?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/docsterra"><img src="https://img.shields.io/gem/dt/docsterra?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="docsterra.gemspec"><img src="https://img.shields.io/badge/Ruby-3.1%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.1.0"></a>
   <a href="https://github.com/ydah/docsterra/actions/workflows/main.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/docsterra/main.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/docsterra/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/docsterra/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
-  <a href="https://github.com/ydah/docsterra/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/docsterra/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-history-626b80?style=flat-square" alt="Changelog"></a>
-  <a href="https://github.com/ydah/docsterra/issues"><img src="https://img.shields.io/github/issues/ydah/docsterra?style=flat-square&amp;label=issues" alt="Open issues"></a>
+  <a href="https://ydah.github.io/docsterra/">Website</a> · <a href="https://ydah.github.io/docsterra/reference/">Reference Guide</a> · <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a>
 </p>
-
-<p align="center">
-  <a href="#installation">Installation</a> · <a href="#quick-start">Quick Start</a> · <a href="#development">Development</a> · <a href="#license">License</a>
-</p>
-
-</div>
 
 `docsterra` is a Ruby gem / CLI that parses Terraform (`.tf`) files and generates infrastructure design documentation in Markdown.
 
