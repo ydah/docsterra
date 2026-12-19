@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>docsterra</title>
-  <path fill="#2149a6" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#3b8cd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#18247b" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#296fd1" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M27 22h17l10 10v25H27z M44 22v11h10M34 40h13M34 48h9" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>docsterra — Topographic layers folded into a document</title>
+  <path fill="#5B43C3" d="M16 6H58L84 32V94H16Z"/>
+  <path fill="#C1B5FF" d="M58 6V32H84Z"/>
+  <path stroke="#BCEAD9" stroke-width="4" fill="none" d="M26 44Q40 31 57 44T77 45M26 57Q40 44 57 57T77 58M26 70Q40 57 57 70T77 71"/>
+  <ellipse fill="#FFBB38" cx="33" cy="21" rx="6" ry="6"/>
 </svg>
